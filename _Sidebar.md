@@ -18,11 +18,11 @@
 [Storage Engine](https://github.com/roohitavaf/DKVF/wiki/Overview#storage-engine)
 
 # Creating Key-value Stores using DKVF
-[Metadata](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#data-distribution)
+[Metadata](https://github.com/roohitavaf/DKVF/wiki/Creating-Key-value-Stores-using-DKVF#metadata)
 
-[Server side](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#data-distribution)
+[Server side](https://github.com/roohitavaf/DKVF/wiki/Creating-Key-value-Stores-using-DKVF#server-side)
 
-[Client side](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#data-distribution)
+[Client side](https://github.com/roohitavaf/DKVF/wiki/Creating-Key-value-Stores-using-DKVF#client-side)
 
 # API
 [Go to API](https://roohitavaf.github.io/DKVF/ )

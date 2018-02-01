@@ -5,8 +5,8 @@
 
 [Data Consistency](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#data-consistency)
 
-[Example Protocol](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#example-protocols)
-
+[Example Protocols](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#example-protocols)
+* [Eventual Consistency](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#eventual-consistency)
 # Overview of DKVF
 [Metadata](https://github.com/roohitavaf/DKVF/wiki/Overview#metadata)
 

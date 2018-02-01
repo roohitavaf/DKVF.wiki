@@ -1,4 +1,4 @@
-# What are key-value stores?
+# What are Key-value Stores?
 
 Key-value stores provide a simple abstraction to store and retrieve our data. Each key-value store is a set of <key, value> pairs. A key-value store has two basic operations: `PUT(k, v)` and `GET(k)`. `PUT(k, v)` writes a new version with value `v` for data item with key `k`, and `GET(k)` reads the value of the data item with key `k`. A key-value store can store multiple versions for each key, or store only one version for each key. In the single-version type, any time that we update the value, we overwrite the previous version, while in the multi-version type we keep a version chain for each key. Key-value stores are the basis of document-oriented databases. These databases can handle one-to-many relations more efficiently than relational databases. Specifically, we can encode all pieces of data related to a key as a JSON (or XML) document, and store it as the value for that key in our key-value store. This approach provides better than multi-table schemas that are normally used in relational databases. 
 

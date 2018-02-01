@@ -18,5 +18,8 @@
 [Storage Engine](https://github.com/roohitavaf/DKVF/wiki/Overview#storage-engine)
 
 # Creating Key-value Stores using DKVF
+## Write metadata description
+## Implement the server-side
+## Implement the client-side
 # API
 [Go to API](https://roohitavaf.github.io/DKVF/ )

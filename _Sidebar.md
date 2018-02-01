@@ -1,5 +1,5 @@
 # Key-value Stores
-[What are key-value stores?](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#what-are-key-value-stores)
+[What are Key-value Stores?](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#what-are-key-value-stores)
 
 [Data Distribution](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#data-distribution)
 

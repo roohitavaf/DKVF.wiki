@@ -35,7 +35,7 @@ You can access the code for this protocol in this repository:
 * [Client-side](https://github.com/roohitavaf/DKVF/tree/master/COPS_client/src)
 
 **Original Paper**:  
-_Lloyd, Wyatt, et al. "Don't settle for eventual: scalable causal consistency for wide-area storage with COPS." Proceedings of the Twenty-Third ACM Symposium on Operating Systems Principles. ACM, 2011._
+_Lloyd, Wyatt, et al. "Don't settle for eventual: scalable causal consistency for wide-area storage with COPS." Proceedings of the Twenty-Third ACM Symposium on Operating Systems Principles. ACM, 2011_
 
 ## GentleRain
 GentleRain is another protocol that we implement using \name. To avoid explicit dependency checking mechanism of COPS, GentleRain uses an _implicit_ dependency tracking via synchronized physical clocks. It assigns each version a timestamp which is the value of the physical clock at the time of the write. GentleRain assigns timestamp in such a way that if version `v_1` depends on version `v_2`, the timestamp assigned to `v_1` is greater than `v_2`. To satisfy this requirement, GentleRain may need to delay some PUT operations, if the physical clocks of the partitions are not perfectly synchronized. Next, each replica calculates a Global Stable Time (GST) which is a value such that any version with timestamp smaller than it is visible inside the replica. Partitions inside a replica need to communicate with each other to calculate GST. Now, when a client asks for a key, we give the client the most recent version of the key that has a timestamp smaller than the GST. This guarantees that versions are visible only after their causal dependencies.
@@ -43,8 +43,14 @@ You can access the code for this protocol in this repository:
 * [Server-side](https://github.com/roohitavaf/DKVF/tree/master/GentleRain_server/src)
 * [Client-side](https://github.com/roohitavaf/DKVF/tree/master/GentleRain_client/src)
 
+**Original Paper**:  
+_Du, Jiaqing, et al. "Gentlerain: Cheap and scalable causal consistency with physical clocks." Proceedings of the ACM Symposium on Cloud Computing. ACM, 2014_
+
 ## CausalSpartan
 The delay in PUT operations that GentleRain requires can affect the write throughput of the key-value store. This is especially important for modern workloads that require very high write throughput. This issue is made worse in presence of query amplification where a single end user request translates to many internal operations. In this situation, any delay in any of internal queries increases the final response time perceived by the client, and affects the end user experience. CausalSpartan solves this issue by replacing physical clock with Hybrid Logical Clock (HLC). HLC as the name suggests, has a hybrid nature that includes the benefits of both logical clock and physical clock. At one hand, it provides logical clock property (i.e., if `f` depends on `e`, then HLC timestamp of `f` is larger than `e`). On the other, unlike logical clock that has no relation to the physical clock, HLC values are very close to the physical clock. Also, like physical clock, HLC advances spontaneously. Using HLCs, we do not need to force any delay for PUT operations, thereby decreasing the response time and improving the throughput. CausalSpartan also improves update visibility latency that allows us to make remote update visible sooner than GentleRain in case of having a slow replica in the system. To lower update visibility latency, however, CausalSpartan increases the size of metadata (proportional to the number of replicas).
 You can access the code for this protocol in this repository: 
 * [Server-side](https://github.com/roohitavaf/DKVF/tree/master/CausalSpartan_server/src)
 * [Client-side](https://github.com/roohitavaf/DKVF/tree/master/CausalSpartan_client/src/edu/msu/cse)
+
+**Original Paper**:  
+_Roohitavaf, Mohammad, Murat Demirbas, and Sandeep Kulkarni. "CausalSpartan: Causal Consistency for Distributed Data Stores using Hybrid Logical Clocks." Reliable Distributed Systems (SRDS), 2017 IEEE 36th Symposium on. IEEE, 2017_

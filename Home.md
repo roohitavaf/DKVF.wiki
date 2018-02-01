@@ -9,3 +9,6 @@ We designed DKVF to help protocol designer to only focus on their protocol. Our 
 * Roohitavaf, Mohammad, Murat Demirbas, and Sandeep Kulkarni. "CausalSpartan: Causal Consistency for Distributed Data Stores using Hybrid Logical Clocks." Reliable Distributed Systems (SRDS), 2017 IEEE 36th Symposium on. IEEE, 2017.
 * Du, Jiaqing, et al. "Gentlerain: Cheap and scalable causal consistency with physical clocks." Proceedings of the ACM Symposium on Cloud Computing. ACM, 2014.
 * Lloyd, Wyatt, et al. "Don't settle for eventual: scalable causal consistency for wide-area storage with COPS." Proceedings of the Twenty-Third ACM Symposium on Operating Systems Principles. ACM, 2011.
+
+**DKVF Paper**
+The documentation of DKVF is a work in progress. We will add more tutorial here soon including instructive videos. In addition, you can refer to the DKVF paper at https://arxiv.org/abs/1801.05064. 

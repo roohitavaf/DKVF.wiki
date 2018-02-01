@@ -28,13 +28,13 @@ You can access the code for this protocol in this repository:
 * [Server-side](https://github.com/roohitavaf/DKVF/tree/master/Eventual_server/src)
 * [Client-side](https://github.com/roohitavaf/DKVF/tree/master/Eventual_client/src/edu/msu/cse)
 
-# COPS
+## COPS
 In addition to the eventual consistency, we also consider three causal consistency protocols. These protocols guarantee that when a version is visible to a client, all of its causal dependencies are also visible. COPS is one of the first protocols for causally consist distributed key-value stores. It guarantees causal consistency by explicitly tracking causal dependencies of a version. Specifically, we keep track of versions that a client reads. Then, once the client writes a value for some key, we consider all the versions that the client has read as the causal dependencies of the new version being written by the client. Each replica sends any new update done by itself to other replicas. When a replica receives a replicate message, it does not make it visible to its clients until it made sure that all of the dependencies of the version are visible in the replica. Since inside each replica, we have multiple partitions, we have to send _dependency check_ messages to other partitions to check the dependency. This explicit dependency tracking can affect the performance of the system. 
 You can access the code for this protocol in this repository: 
 * [Server-side](https://github.com/roohitavaf/DKVF/tree/master/COPS_server/src)
 * [Client-side](https://github.com/roohitavaf/DKVF/tree/master/COPS_client/src)
 
-# GentleRain
+## GentleRain
 GentleRain is another protocol that we implement using \name. To avoid explicit dependency checking mechanism of COPS, GentleRain uses an _implicit_ dependency tracking via synchronized physical clocks. It assigns each version a timestamp which is the value of the physical clock at the time of the write. GentleRain assigns timestamp in such a way that if version `v_1` depends on version `v_2`, the timestamp assigned to `v_1` is greater than `v_2`. To satisfy this requirement, GentleRain may need to delay some PUT operations, if the physical clocks of the partitions are not perfectly synchronized. Next, each replica calculates a Global Stable Time (GST) which is a value such that any version with timestamp smaller than it is visible inside the replica. Partitions inside a replica need to communicate with each other to calculate GST. Now, when a client asks for a key, we give the client the most recent version of the key that has a timestamp smaller than the GST. This guarantees that versions are visible only after their causal dependencies.
 You can access the code for this protocol in this repository: 
 * [Server-side](https://github.com/roohitavaf/DKVF/tree/master/GentleRain_server/src)

@@ -34,7 +34,7 @@ You can access the code for this protocol in this repository:
 * [Server-side](https://github.com/roohitavaf/DKVF/tree/master/COPS_server/src)
 * [Client-side](https://github.com/roohitavaf/DKVF/tree/master/COPS_client/src)
 
-Original Paper:  
+**Original Paper**:  
 _Lloyd, Wyatt, et al. "Don't settle for eventual: scalable causal consistency for wide-area storage with COPS." Proceedings of the Twenty-Third ACM Symposium on Operating Systems Principles. ACM, 2011._
 
 ## GentleRain

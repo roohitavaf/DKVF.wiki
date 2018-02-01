@@ -19,7 +19,11 @@ When we copy the same data across several replicas, we need to make sure that al
 
 # Example Protocols 
 
-To show the effectiveness of DKVF, we have implemented four protocols using DKVF that we briefly review here. You can access these implementations in ****. 
+To show the effectiveness of DKVF, we have implemented four protocols using DKVF that we briefly review here. 
 
 ## Eventual Consistency
 The first protocol is the eventual consistency protocol. Eventual consistency requires that two connected replicas must finally converge to the same state in the absence of new writes. We can achieve eventual consistency as follows: Each replica sends new updates that occur in it to other replicas. The receiving replicas simply apply the new updates as they receive them. To converge to the same values, however, all replicas must follow the same rule in applying the updates. Specifically, they must order the versions of a key in the same way. Dynamo and Cassandra are two examples of data stores that provide eventual consistency.
+
+You can access the code for this protocol in this repository: 
+* [Server-side](https://github.com/roohitavaf/DKVF/tree/master/Eventual_server/src)
+* [Client-side](https://github.com/roohitavaf/DKVF/tree/master/Eventual_client/src/edu/msu/cse)

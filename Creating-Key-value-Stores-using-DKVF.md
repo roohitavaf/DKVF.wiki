@@ -1,3 +1,3 @@
-# Metadata Description
+# Metadata
 # Server-side
 # Client-side

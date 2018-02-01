@@ -19,8 +19,10 @@
 
 # Creating Key-value Stores using DKVF
 [Metadata](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#data-distribution)
-[Server-side](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#data-distribution)
-[Client-side](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#data-distribution)
+
+[Server side](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#data-distribution)
+
+[Client side](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#data-distribution)
 
 # API
 [Go to API](https://roohitavaf.github.io/DKVF/ )

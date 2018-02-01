@@ -2,6 +2,7 @@ DKVF is written in Java. Each key-value store created based on DKVF has two side
 
 
 <img src="https://github.com/roohitavaf/DKVF/blob/master/docs/overall.jpg" width="500">
+
 **Figure 1** Usage of DKVF
 
 # Metadata

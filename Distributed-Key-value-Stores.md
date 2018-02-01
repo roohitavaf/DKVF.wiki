@@ -27,3 +27,9 @@ The first protocol is the eventual consistency protocol. Eventual consistency re
 You can access the code for this protocol in this repository: 
 * [Server-side](https://github.com/roohitavaf/DKVF/tree/master/Eventual_server/src)
 * [Client-side](https://github.com/roohitavaf/DKVF/tree/master/Eventual_client/src/edu/msu/cse)
+
+# COPS
+In addition to the eventual consistency, we also consider three causal consistency protocols. These protocols guarantee that when a version is visible to a client, all of its causal dependencies are also visible. COPS is one of the first protocols for causally consist distributed key-value stores. It guarantees causal consistency by explicitly tracking causal dependencies of a version. Specifically, we keep track of versions that a client reads. Then, once the client writes a value for some key, we consider all the versions that the client has read as the causal dependencies of the new version being written by the client. Each replica sends any new update done by itself to other replicas. When a replica receives a replicate message, it does not make it visible to its clients until it made sure that all of the dependencies of the version are visible in the replica. Since inside each replica, we have multiple partitions, we have to send _dependency check_ messages to other partitions to check the dependency. This explicit dependency tracking can affect the performance of the system. 
+You can access the code for this protocol in this repository: 
+* [Server-side](https://github.com/roohitavaf/DKVF/tree/master/COPS_server/src)
+* [Client-side](https://github.com/roohitavaf/DKVF/tree/master/COPS_client/src)

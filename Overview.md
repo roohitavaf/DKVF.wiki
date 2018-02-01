@@ -2,6 +2,7 @@ DKVF is written in Java. Each key-value store created based on DKVF has two side
 
 
 <img src="https://github.com/roohitavaf/DKVF/blob/master/docs/overall.jpg" width="500">
+**Figure 1** Usage of DKVF
 
 # Metadata
 When we create a new protocol, in addition to actual data consisting of the key-value pairs, we will likely need to store some metadata with each record. For example, we may need to store a timestamp with each version, or we may need to store the ID of the replica where the version has been written. Each protocol requires its own metadata.  DKVF relies on Google Protocol Buffers \cite{protobuf} (referred to as protobuf from now on) for marshalling/unmarshalling data for storage and transmission. An important advantage of protobuf is its convenience for the protocol designer to describe the metadata, as the protocol designer only needs to write a simple text file, and protobuf takes cares of creating the necessary code. Another important advantage of protobuf is its effective way of compressing the data using bit variant techniques that saves storage space and network bandwidth. The protobuf description together with the server and client sides of the protocol are components that the protocol designer needs to provide for any key-value store based on DKVF. These components are shown by dark rectangles in Figure 1. 

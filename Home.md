@@ -12,5 +12,3 @@ We designed DKVF to help protocol designers to only focus on their high-level pr
 
 Typically, researcher represents their protocol using an _event-driven_ approach. This is the easiest way to express a consistency protocol for distributed data stores. DKVF lets researchers code their prototype in the exact same event-driven approach.  
 
-# **DKVF Paper**
-The documentation of DKVF is a work in progress. We will add more tutorial here soon including instructive videos. In addition, you can refer to the DKVF paper at https://arxiv.org/abs/1801.05064. 

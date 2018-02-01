@@ -7,6 +7,9 @@
 
 [Example Protocols](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#example-protocols)
 * [Eventual Consistency](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#eventual-consistency)
+* [COPS](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#cops)
+* [GentleRain](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#gentlerain)
+* [CausalSpartan](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#causalspartan)
 # Overview of DKVF
 [Metadata](https://github.com/roohitavaf/DKVF/wiki/Overview#metadata)
 

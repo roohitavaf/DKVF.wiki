@@ -13,7 +13,7 @@ Replication, on the other hand, improves durability, availability, and performan
 # Data Consistency
 When we copy the same data across several replicas, we need to make sure that all clients see a consistent view of the data. Different levels of consistency are defined for distributed data stores. Through the light of the CAP theorem, we know there is an inherent trade-off between availability and consistency. The trade-off also exists for performance and consistency. Specifically, the stronger is a consistency model, the higher is its performance overhead. Even for a certain consistency model, it matters how we achieve it, i.e., two different protocols that achieve equal levels of consistency do not necessarily have the same performance. Thus, anytime that we come up with a new consistency protocol, we need to evaluate its overhead. The goal of DKVF is to help protocol designers to create a prototype key-value store running their protocols for evaluation purposes. 
 
-[[https://github.com/roohitavaf/DKVF/blob/master/docs/cap.png]]
+[[https://github.com/roohitavaf/DKVF/blob/master/docs/figs/cap.png]]
 
 **Figure** The CAP theorem: in an asynchronous network model, between strong consistency, availability, and partition-tolerance, we can only pick two. 
 

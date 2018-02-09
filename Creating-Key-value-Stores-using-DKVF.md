@@ -27,6 +27,36 @@ message Record {
 
 # Record Comparator 
 
+With DKVF, we can create single/multi-version key-value stores. In case of multi-version key-value stores, we need to specify an order for the versions assigned to a key. To do that, we need to implement a class with name "`RecordComparator`" in `edu.msu.cse.dkvf.comparator` package. This class must implement `Comparator<byte[]>` interface. As all classes, the implements `Comparator` interface, our RecordComparator class must override `compare (byte[] o1, byte[] o2)` function. If the `o1` is more recent than `o2` the function must return 1. Otherwise, it must return 1. 
+
+For example, consider the `Record `that we defined above. imagine we want to order our records based on their timestamps. Specifically, a version is more recent, if it is timestamp is higher than another version. If two timestamps are equal, the version with higher replica ID is considered as the more recent version. To define such policy for DKVF, we can write the following `RecordComparator` class: 
+
+```Java
+public class RecordComparator implements Comparator<byte[]>, java.io.Serializable {
+
+	@Override
+	public int compare(byte[] o1, byte[] o2) {
+		
+		try {
+			Record record1 = Record.parseFrom(o1);
+			Record record2 = Record.parseFrom(o2);
+			
+			if (record1.getUt() > record2.getUt() || 
+					(record1.getUt() == record2.getUt() && record1.getSr() > record2.getSr()))
+				return -1;
+			
+			
+		} catch (InvalidProtocolBufferException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return 1;
+	}
+	
+
+}
+
+```
 # Server-side
 
 To implement the server-side of our key-value store, we need to create a class that extends `DKVFProtocol` abstract class.   

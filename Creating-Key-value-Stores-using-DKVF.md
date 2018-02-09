@@ -25,10 +25,11 @@ message Record {
 }
 ```
 
+# Record Comparator 
 
 # Server-side
 
-To implement the server-side of our key-value store, we need to create a class that extends `DKVFProtocol` abstract class. 
+To implement the server-side of our key-value store, we need to create a class that extends `DKVFProtocol` abstract class.   
 
 # Client-side
 

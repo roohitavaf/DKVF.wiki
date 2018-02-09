@@ -8,7 +8,7 @@ Key-value stores provide a simple abstraction to store and retrieve our data. Ea
 
 **Figure 1** A Geo-replicate Distributed Key-value Store 
 
-# Why Consistency matters? 
+# Why consistency matters? 
 
 Typically, to achieve better performance, we let replicas update their data independently. They later can communicate with each other to inform each other about updates that has occurred in them. However, using this approach, it is possible that the data of replicas become inconsistent with each other (e.g., one replica has a data that the other does not have it). 
 

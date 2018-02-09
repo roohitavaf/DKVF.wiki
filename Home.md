@@ -10,9 +10,9 @@ Key-value stores provide a simple abstraction to store and retrieve our data. Ea
 
 # Why consistency matters? 
 
-Typically, to achieve better performance, we let replicas update their data independently. They later can communicate with each other to inform each other about updates that has occurred in them. However, using this approach, it is possible that the data of replicas become inconsistent with each other (e.g., one replica has a data that the other does not have it). 
+Typically, to achieve better performance, we let replicas update their data independently. They later can communicate with each other to inform each other about updates that have occurred in them. However, using this approach, it is possible that the data of replicas become inconsistent with each other (e.g., one replica has a data that the other does not have it). 
 
-The inconsistency between replica creates anomalies in our data that make programming for application developer complicated. Figure 2 shows an example of data anomaly that can happen in a social network that relies on a replicated data store. Providing certain level of consistency can greately help application developer to create application on top of our data store. 
+The inconsistency between replica creates anomalies in our data that make programming for application developer complicated. Figure 2 shows an example of data anomaly that can happen in a social network that relies on a replicated data store. Providing a certain level of consistency can greatly help application developer to create an application on top of our data store. 
 
 <img src="https://github.com/roohitavaf/DKVF/blob/master/docs/figs/inconsistency.png" width="800">
 

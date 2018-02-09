@@ -1,4 +1,4 @@
-# Key-value Stores
+# [Key-value Stores](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores)
 [What are Key-value Stores?](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#what-are-key-value-stores)
 
 [Data Distribution](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#data-distribution)
@@ -10,14 +10,14 @@
 * [COPS](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#cops)
 * [GentleRain](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#gentlerain)
 * [CausalSpartan](https://github.com/roohitavaf/DKVF/wiki/Distributed-Key-value-Stores#causalspartan)
-# Overview of DKVF
+# [Overview of DKVF](https://github.com/roohitavaf/DKVF/wiki/Overview)
 [Metadata](https://github.com/roohitavaf/DKVF/wiki/Overview#metadata)
 
 [Running](https://github.com/roohitavaf/DKVF/wiki/Overview#running)
 
 [Storage Engine](https://github.com/roohitavaf/DKVF/wiki/Overview#storage-engine)
 
-# Creating Key-value Stores using DKVF
+# [Creating Key-value Stores using DKVF](https://github.com/roohitavaf/DKVF/wiki/Creating-Key-value-Stores-using-DKVF)
 [Metadata](https://github.com/roohitavaf/DKVF/wiki/Creating-Key-value-Stores-using-DKVF#metadata)
 
 [Server side](https://github.com/roohitavaf/DKVF/wiki/Creating-Key-value-Stores-using-DKVF#server-side)

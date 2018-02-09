@@ -59,14 +59,13 @@ public class RecordComparator implements Comparator<byte[]>, java.io.Serializabl
 	
 
 }
-
+```
 <img src="https://www.youtube.com/yt/about/media/images/brand-resources/icons/YouTube_icon_full-color.svg" width="50">
 You can watch a tutorial on writing metadata for DKVF on YouTube: 
 
 [Implementing an eventually consistent distributed key-value store using DKVF (Metadata + Comparator)](www.youtube.com)
 
 
-```
 # Server-side
 
 To implement the server-side of our key-value store, we need to create a class that extends `DKVFProtocol` abstract class.   

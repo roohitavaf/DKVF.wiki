@@ -27,7 +27,7 @@ message Record {
 <img src="https://www.youtube.com/yt/about/media/images/brand-resources/icons/YouTube_icon_full-color.svg" width="50">
 You can watch a tutorial on writing metadata for DKVF on YouTube: 
 
-[Implementing an eventually consistent distributed key-value store using DKVF (Metadata + Comparator)](https://www.youtube.com/watch?v=MFJQzsJkwfc&list=PLErtSVEHsnBJvoQQI6iqGn61oNrUVVuST&index=1)
+[Implementing an eventually consistent distributed key-value store using DKVF (Metadata)](https://www.youtube.com/watch?v=MFJQzsJkwfc&list=PLErtSVEHsnBJvoQQI6iqGn61oNrUVVuST&index=1)
 
 # Record Comparator 
 
@@ -63,7 +63,7 @@ public class RecordComparator implements Comparator<byte[]>, java.io.Serializabl
 <img src="https://www.youtube.com/yt/about/media/images/brand-resources/icons/YouTube_icon_full-color.svg" width="50">
 You can watch a tutorial on writing record comparator for DKVF on YouTube: 
 
-[Implementing an eventually consistent distributed key-value store using DKVF (Metadata + Comparator)](https://www.youtube.com/watch?v=MFJQzsJkwfc&list=PLErtSVEHsnBJvoQQI6iqGn61oNrUVVuST&index=1)
+[Implementing an eventually consistent distributed key-value store using DKVF (Comparator)](https://www.youtube.com/watch?v=mo5Q7QbGh7U&index=2&list=PLErtSVEHsnBJvoQQI6iqGn61oNrUVVuST)
 
 
 # Server-side

@@ -1,7 +1,7 @@
 DKVF is written in Java. Each key-value store created based on DKVF has two sides: 1) a server side, and 2) a client side. The server side (respectively, client side) extends server side (respectively, client side) of DKVF by implementing the respective abstract methods and adding new methods required for the protocol at hand. 
 
 
-<img src="https://github.com/roohitavaf/DKVF/blob/master/docs/overall.jpg" width="500">
+<img src="https://github.com/roohitavaf/DKVF/blob/master/docs/figs/overall.jpg" width="500">
 
 **Figure 1** Usage of DKVF
 

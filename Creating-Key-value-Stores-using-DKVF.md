@@ -154,6 +154,17 @@ GetMessage gm = cma.getClientMessage().getGetMessage();
 	cma.sendReply(cr);
 }
 ```
+After implementing the server-side class, we can instantiate an object from it, and run the server-side by calling it `runAll` function.The server will run and listen on the port specfied in the given cofig file: 
+```Java
+public class MainClass {
+	public static void main(String args[]) {
+		ConfigReader cnfReader = new ConfigReader(args[0]);
+		EventualServer ss = new EventualServer(cnfReader);
+		ss.runAll();
+	}
+}
+```
+
 
 <img src="https://www.youtube.com/yt/about/media/images/brand-resources/icons/YouTube_icon_full-color.svg" width="50">
 You can watch a tutorial on writing the server-side of a protocol with DKVF on YouTube: 

@@ -44,7 +44,7 @@ message ClientMessage {
 }
 ```
 
-In the above description, we have defined two types of messages namely `GetMessage` and `PutMessage`. Then, we have defined `ClientMessage` to be either a `GetMessage` or `PutMessage`. Similarly, we can define ClientReply, and ServerMessage. For example, consider the following example: 
+In the above description, we have defined two types of messages namely `GetMessage` and `PutMessage`. Then, we have defined `ClientMessage` to be either a `GetMessage` or `PutMessage`. Similarly, we can define `ClientReply`, and ServerMessage. For example, consider the following example: 
 
 ```
 message GetReply {
@@ -125,7 +125,7 @@ The protocol designer does not need to be involved in managing the clients. Inst
 * `getClientMessage`: returns an object of `ClientMessage` class defined in our `.proto`. 
 * `sendReply`: receives an object of `ClientReply` class defined in the `.proto` file, and sends it to the client. 
 
-Let's see an example: In the following piece of code, we have overrride the handleClientMessage. This function, first we check the type of the client message. Specifically, we check is it either a GET or PUT message. If it is a GET message, we call handleGetMessage function. Note that handleGetMessage is not part of DKVFServer. 
+Let's see an example: In the following piece of code, we have overridden the `handleClientMessage`. This function, first we check the type of the client message. Specifically, we check is it either a GET or PUT message. If it is a GET message, we call the `handleGetMessage` function. Note that `handleGetMessage` is not part of `DKVFServer`. 
 
 ```java
 public void handleClientMessage(ClientMessageAgent cma) {

@@ -125,12 +125,40 @@ The protocol designer does not need to be involved in managing the clients. Inst
 * `getClientMessage`: returns an object of `ClientMessage` class defined in our `.proto`. 
 * `sendReply`: receives an object of `ClientReply` class defined in the `.proto` file, and sends it to the client. 
 
-Let's see an example: 
+Let's see an example: In the following piece of code, we have overrride the handleClientMessage. This function, first we check the type of the client message. Specifically, we check is it either a GET or PUT message. If it is a GET message, we call handleGetMessage function. Note that handleGetMessage is not part of DKVFServer. 
 
+```java
+public void handleClientMessage(ClientMessageAgent cma) {
+	if (cma.getClientMessage().hasGetMessage()) {
+		handleGetMessage(cma);
+	} else if (cma.getClientMessage().hasPutMessage()) {
+		handlePutMessage(cma);
+	}	
+}
+```
+Now, let's see the body of `handleGetMessage`: In this function, we first obtain the `GetMessage` object from the `ClientMessage` object that is in turn obtained from the `ClientMessageAgent` object. Next, we call the read function of the `DKVFServer` to read the requested key by the client. If we successfully, obtained the value of the key, we create a client reply containing the value. Otherwise, we create a client reply that informs the client about the failure. Finally, we easily call `sendReply` message to send the reply to the client. 
+```java
+private void handleGetMessage(ClientMessageAgent cma) {
+GetMessage gm = cma.getClientMessage().getGetMessage(); 
+	List<Record> result = new ArrayList<>(); 
+	StorageStatus ss = read (gm.getKey(), p -> {return true;}, result); 
+	ClientReply cr = null; 
+	
+	if (ss == StorageStatus.SUCCESS){
+		Record rec = result.get(0);
+		cr = ClientReply.newBuilder().setStatus(true).setGetReply(
+				GetReply.newBuilder().setValue(rec.getValue())).build();
+	} else {
+		cr = ClientReply.newBuilder().setStatus(false).build();
+	}
+	cma.sendReply(cr);
+}
+```
 
+<img src="https://www.youtube.com/yt/about/media/images/brand-resources/icons/YouTube_icon_full-color.svg" width="50">
+You can watch a tutorial on writing metadata for DKVF on YouTube: 
 
-
-
+[Implementing an eventually consistent distributed key-value store using DKVF (Server-side)](https://www.youtube.com/watch?v=OTLMITj2tC4&list=PLErtSVEHsnBJvoQQI6iqGn61oNrUVVuST&index=3)
 # Client-side
 
 

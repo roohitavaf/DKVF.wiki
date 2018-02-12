@@ -70,7 +70,7 @@ You can watch a tutorial on writing record comparator for DKVF on YouTube:
 
 To implement the server-side of our key-value store, we need to create a class that extends `DKVFServer` abstract class. To extend `DKVFServer`, we have to call its constructor in the subclass constructor and override two methods `handleClientMessage` and `handleServerMessage`. 
 
-The protocol designer does not need to be involved in managing the clients. Instead, he/she only need to write the body of `handleClientMessage` to handle client messages. This function will be invoked by the framework upon receiving a new client message. An object of `ClientMessageAgent` is passed to `handleClientMessage`. `ClientMessageAgent` provide two following methods that let protocol designer conveniently obtain the client message, and send the reply: 
+The protocol designer does not need to be involved in managing the clients. Instead, he/she only needs to write the body of `handleClientMessage` to handle client messages. This function will be invoked by the framework upon receiving a new client message. An object of `ClientMessageAgent` is passed to `handleClientMessage`. `ClientMessageAgent` provides two following methods that let protocol designer conveniently obtains the client message, and sends the reply: 
 * `getClientMessage`: returns an object of `ClientMessage` class defined in our `.proto`. 
 * `sendReply`: receives an object of `ClientReply` class defined in the `.proto` file, and sends it to the client. 
 

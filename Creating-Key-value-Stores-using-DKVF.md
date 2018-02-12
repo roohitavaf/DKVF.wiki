@@ -24,6 +24,57 @@ message Record {
 	int32 sr = 3; 
 }
 ```
+
+Typically, we want to have different types of client/server messages. For example, for a key-value store, a client can issue GET or PUT operations. To include more than one type of client/server message, we can use `oneof` type. For example, consider the following description: 
+```
+message GetMessage {
+	string key = 1; 
+}
+
+message PutMessage {
+	string key = 1; 
+	bytes value =2;
+}
+
+message ClientMessage {
+	oneof message_type {
+		GetMessage get_message = 1;
+		PutMessage put_message =2;
+	}
+}
+```
+
+In the above description, we have defined two types of messages namely `GetMessage` and `PutMessage`. Then, we have defined `ClientMessage` to be either a `GetMessage` or `PutMessage`. Similarly, we can define ClientReply, and ServerMessage. For example, consider the following example: 
+
+```
+message GetReply {
+	bytes value = 1;
+}
+
+message PutReply {
+	int64 ut = 1;
+	int32 sr = 2;
+}
+
+
+message ClientReply {
+	bool status = 1; 
+	oneof message_type {
+		GetReply get_reply = 2;
+		PutReply put_reply = 3;
+	}
+}
+
+message ReplicateMessage {
+	string key = 1; 
+	Record rec = 2; 
+}
+
+message ServerMessage {
+	ReplicateMessage replicate_message = 1; 
+}
+```
+
 <img src="https://www.youtube.com/yt/about/media/images/brand-resources/icons/YouTube_icon_full-color.svg" width="50">
 You can watch a tutorial on writing metadata for DKVF on YouTube: 
 

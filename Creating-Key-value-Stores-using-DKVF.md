@@ -222,3 +222,8 @@ public byte[] get(String key) {
 	return null;
 }
 ```
+
+<img src="https://www.youtube.com/yt/about/media/images/brand-resources/icons/YouTube_icon_full-color.svg" width="50">
+You can watch a tutorial on writing the server-side of a protocol with DKVF on YouTube: 
+
+[Implementing an eventually consistent distributed key-value store using DKVF (Client-side)](https://www.youtube.com/watch?v=YDycnb0hUH0&list=PLErtSVEHsnBJvoQQI6iqGn61oNrUVVuST&index=5)

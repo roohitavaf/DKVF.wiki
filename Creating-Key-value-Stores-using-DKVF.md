@@ -174,4 +174,7 @@ You can watch a tutorial on writing the server-side of a protocol with DKVF on Y
 # Client-side
 To implement the client-side of our key-value store, we need to create a class that extends `DKVFClient` abstract class. To extend DKVFServer, we have to call its constructor in the subclass constructor and override two methods `put` and `get`.
 
+Client-side of a protocol is, in fact, the API that the protocol designer provides for the application developer. The application developer can call `put` function of the client-side to write a new value for a key. This function receives a string for the key and a byte array for the value. If the operation is successful it must return `true`, otherwise, it must return `false`. 
+
+Let's see an example: in the following code, we first create a `PutMessage` object by the key and value received from the application developer. Next, we create a `ClientMessage` object and send it to the partition hosting the key. To find the hosting partition we call `findPartition` function that uses distribution by hashing policy. If the send is successful, we read the result from the server. If the server returns `true`, we also return `true` in the `put` function indicating that the put operation was successful. Otherwise, we return `false`. We can use `protocolLogger` to write log messages. 
 

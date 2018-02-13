@@ -191,4 +191,34 @@ public boolean put(String key, byte[] value) {
 	protocolLOGGER.severe("Server could not put the key= " + key);
 	return false;
 }
+
+private int findPartition (String key){
+	long hash;
+	try {
+		hash = Utils.getMd5HashLong(key);
+		return (int)(hash%numOfPartitions);
+	} catch (NoSuchAlgorithmException e) {
+		protocolLOGGER.severe("Exception in hashing");
+	}
+	return 0;
+}
+
+```
+
+Similarly, we can override the `get` method: 
+
+```java
+public byte[] get(String key) {
+	GetMessage gm = GetMessage.newBuilder().setKey(key).build();
+	ClientMessage cm = ClientMessage.newBuilder().setGetMessage(gm).build();
+	int partition = findPartition(key);
+	String serverId = dcId + "_"+ partition; 
+	if (sendToServer(serverId, cm) == NetworkStatus.FAILURE)
+		return null; 
+	ClientReply cr = readFromServer(serverId);
+	if (cr != null && cr.getStatus())
+		return cr.getGetReply().getValue().toByteArray();
+	//log
+	return null;
+}
 ```

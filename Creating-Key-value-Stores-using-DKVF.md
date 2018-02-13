@@ -170,7 +170,8 @@ public class MainClass {
 You can watch a tutorial on writing the server-side of a protocol with DKVF on YouTube: 
 
 [Implementing an eventually consistent distributed key-value store using DKVF (Server-side)](https://www.youtube.com/watch?v=OTLMITj2tC4&list=PLErtSVEHsnBJvoQQI6iqGn61oNrUVVuST&index=3)
-# Client-side
 
+# Client-side
+To implement the client-side of our key-value store, we need to create a class that extends `DKVFClient` abstract class. To extend DKVFServer, we have to call its constructor in the subclass constructor and override two methods `put` and `get`.
 
 

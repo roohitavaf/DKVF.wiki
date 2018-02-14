@@ -20,10 +20,6 @@ The inconsistency between replica creates anomalies in our data that make progra
 # Why DKVF?
 DKVf is mainly designed to help researchers working on distributed data stores to investigate the effect of a given consistency protocol on the performance of the system. It also comes with a toolset that makes performing experiments more convenient. 
 
-<img src="https://www.youtube.com/yt/about/media/images/brand-resources/icons/YouTube_icon_full-color.svg" width="50">
-You can watch an intorduction on DKVF on YouTube: 
-
-[DKVF Introduction](https://www.youtube.com/watch?v=Z0qWUqbajFs&index=1&list=PLErtSVEHsnBJvoQQI6iqGn61oNrUVVuST)
 
 # DKVF Design Goal
 We designed DKVF to help protocol designers to only focus on their high-level protocols. Our main goal is to provide a framework that lets researchers implement a prototype of their system by writing a minimal piece of code that is very close to the pseudo codes that they publish in their paper. To see an example of such protocols you can refer to the following papers: 

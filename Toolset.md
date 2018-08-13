@@ -73,6 +73,10 @@ Now, we describe our servers using `<servers>` block. For each server, we have a
 
 The `<working_directory>` specify the working directory for the server. All server files will be stored in this location. If the hosting machine of the server is a windows machine, start the address with exactly `/cygdrive/DIRVENAME/`. For example, if you want to use `C:/dkvf` as your working directory, use `/cygdive/c/dkvf` as the address (make sure to include the leading `/` before `cygdrive`!). If the hosting machine is a Linux instance, use normal Linux address, e.g., `/home/USERNAME/myServer`. Make sure that the specified destination already exists. 
 
+The `<protocol_properties>` here specify protocol-specific parameters that only apply to this server. We define datacenter and partition ids for each server. 
+
+Similarly, we define our other server using another `<server>` block. We use different port numbers for our second server. 
+
 ## Monitoring a Cluster
 
 ## Stopping a Cluster 

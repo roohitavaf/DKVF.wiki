@@ -81,7 +81,7 @@ All right! we are done with describing our servers. Now, we define for ClusterMa
 
 ## Running a Cluster 
 
-Now, we run our servers using ClusterManager. Got to tools folder on the gitHub repository. Run ClusterManger jar file. 
+Now, we run our servers using ClusterManager. Get the ClusterManager from [Tools ](https://github.com/roohitavaf/DKVF/tree/master/Tools) folder on the gitHub repository. Run ClusterManger jar file. 
 ## Monitoring a Cluster
 
 ## Stopping a Cluster 

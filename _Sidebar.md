@@ -25,7 +25,7 @@
 
 [Client side](https://github.com/roohitavaf/DKVF/wiki/Creating-Key-value-Stores-using-DKVF#client-side)
 
-# [Toolset](https://github.com/roohitavaf/DKVF/wiki/Creating-Key-value-Stores-using-DKVF)
+# [Toolset](https://github.com/roohitavaf/DKVF/wiki/toolset)
 [ClusterManager](https://github.com/roohitavaf/DKVF/wiki/Creating-Key-value-Stores-using-DKVF#metadata)
 
 [ClusterDesigner](https://github.com/roohitavaf/DKVF/wiki/Creating-Key-value-Stores-using-DKVF#server-side)

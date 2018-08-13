@@ -17,21 +17,11 @@ So, let's see an example! The following XML describes a cluster of two nodes run
 		<server_jar_file>jars/eventual_server.jar</server_jar_file>
 		<username>mohammad</username>
 		<password>dkvfuser</password>
-		<framework_std_log_level>finer</framework_std_log_level>
-		<client_storage>
-			<property key="db_directory" value="GentleRain-2-1_DB" />
-		</client_storage>
 		<protocol_properties>
 			<property key="parent_p_id" value="0" />
 			<property key="num_of_datacenters" value="2" />
 			<property key="num_of_partitions" value="1" />
-
 		</protocol_properties>
-		<client_protocol_properties>
-			<property key="num_of_datacenters" value="2" />
-			<property key="num_of_partitions" value="1" />
-		</client_protocol_properties>
-
 	</defaults>
 	<servers>
 		<server id="0_0" ip="127.0.0.1">

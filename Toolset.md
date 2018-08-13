@@ -15,8 +15,6 @@ So, let's see an example! The following XML describes a cluster of two nodes run
 	<name>Eventual-2-1</name>
 	<defaults>
 		<server_jar_file>jars/eventual_server.jar</server_jar_file>
-		<client_class_name>edu.msu.cse.eventual.client.EventualClient
-		</client_class_name>
 		<username>mohammad</username>
 		<password>dkvfuser</password>
 		<framework_std_log_level>finer</framework_std_log_level>
@@ -78,7 +76,12 @@ So, let's see an example! The following XML describes a cluster of two nodes run
 </cluster>
 ```
 
-The above XML, describes a cluster of two server nodes. The `defauls` blocks, specify default parameters that will apply on all servers, unless we overwrite them for individual servers. 
+The above XML, describes a cluster of two server nodes. The `<defauls>` block, specify default parameters that will apply on all servers, unless we overwrite them for individual servers. The `<server_jar_file>` specify the default jar file that we want our servers to use. The <username> and <password> blocks are for authentication to ssh to the machiens running our servers. We can alternatively use a private key using <key> block. For example, when you create a ubuntu instance on Amazon EC2, the default username is ubuntu, and it gives you a pem key file to connect to the instance. For this case you can use folloiwng blocks to connect to your server: 
+
+```XML
+<username>ubuntu</username>
+<key>YOURKEYNAME.pem</key>
+```
 
 ## Monitoring a Cluster
 

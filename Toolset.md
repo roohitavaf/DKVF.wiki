@@ -67,7 +67,9 @@ The above XML, describes a cluster of two server nodes. The `<defauls>` block, s
 ```
 In the above example, we are running our server on the local Windows machine with username _mohammad_, and passord _dkvfuser_. Note that, when you want to run a server on your local machine, you have to install an ssh server on your local machine. For Windows, you can use [OpenSSH](https://www.mls-software.com/opensshd.html). EC2 ubuntu instances have their SSH server ready and there is no need to install it. 
 
-The `<protocol_properties>` describes protocol-specific parameters as a set of key-values. For our eventually consistent key-value store designed in this tutorial, we only need the number of datacenters and the number of partitions. 
+The `<protocol_properties>` describes protocol-specific parameters as a set of key-values. For our eventually consistent key-value store designed in this tutorial, the only protocol-specific protocols that apply to all servers are the number of datacenters and the number of partitions. 
+
+Now, we describe our servers using `<servers>` block. For each server, we have a `<server>` block. For each server, we set the id of the server using `id` property, and address of the machine hosting the server using `ip` property. In this example, we want to run our server on the local machine, so we used 120.0.0.1 as the ip address. The `<server_port>`, `<client_port>`, and `<control_port>` specify the port number for server-to-server, server-to-client, and control communications, respectively. 
 
 ## Monitoring a Cluster
 

@@ -81,7 +81,19 @@ All right! we are done with describing our servers. Now, we define for ClusterMa
 
 ## Running a Cluster 
 
-Now, we run our servers using ClusterManager. Get the ClusterManager from [Tools ](https://github.com/roohitavaf/DKVF/tree/master/Tools) folder on the gitHub repository. Run ClusterManger jar file. 
+Now, we run our servers using ClusterManager. Get the ClusterManager from [Tools ](https://github.com/roohitavaf/DKVF/tree/master/Tools) folder on the gitHub repository. Run ClusterManger jar file. Now, load the XML file describing your cluster, as we explained above: 
+
+```
+load_cluster YOUR_XML_FILE 
+```
+
+If there is any problem in reading your cluster descriptor file, you can read the error using `read_cluster_error` command. 
+
+Next, we upload necessary files to the servers using `upload_cluster` command. ClusterManager tries to upload all file using SSH. It uses ip addresses and the authentication information you provided in the descriptor file. 
+
+Now, you are ready to run your cluster! Just type `start_cluster`. If everything is right, at this point all of your servers will start, and all connection will be stablished. 
+
+
 ## Monitoring a Cluster
 
 ## Stopping a Cluster 

@@ -10,4 +10,4 @@ CusterManager is a command line application to help you run, monitor, stop clust
 
 ## Running YCSB Experiments 
 
-# ClusterManager
+# ClusterDesigner

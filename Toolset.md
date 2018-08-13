@@ -71,6 +71,8 @@ The `<protocol_properties>` describes protocol-specific parameters as a set of k
 
 Now, we describe our servers using `<servers>` block. For each server, we have a `<server>` block. For each server, we set the id of the server using `id` property, and address of the machine hosting the server using `ip` property. In this example, we want to run our server on the local machine, so we used 120.0.0.1 as the ip address. The `<server_port>`, `<client_port>`, and `<control_port>` specify the port number for server-to-server, server-to-client, and control communications, respectively. 
 
+The `<working_directory>` specify the working directory for the server. All server files will be stored in this location. If the hosting machine of the server is a windows machine, start the address with exactly `/cygdrive/DIRVENAME/`. For example, if you want to use `C:/dkvf` as your working directory, use `/cygdive/c/dkvf` as the address (make sure to use the leading `/` before `cygdrive`!) 
+
 ## Monitoring a Cluster
 
 ## Stopping a Cluster 

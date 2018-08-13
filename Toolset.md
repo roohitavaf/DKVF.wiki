@@ -71,14 +71,17 @@ The `<protocol_properties>` describes protocol-specific parameters as a set of k
 
 Now, we describe our servers using `<servers>` block. For each server, we have a `<server>` block. For each server, we set the id of the server using `id` property, and address of the machine hosting the server using `ip` property. In this example, we want to run our server on the local machine, so we used 120.0.0.1 as the ip address. The `<server_port>`, `<client_port>`, and `<control_port>` specify the port number for server-to-server, server-to-client, and control communications, respectively. 
 
-The `<working_directory>` specify the working directory for the server. All server files will be stored in this location. If the hosting machine of the server is a windows machine, start the address with exactly `/cygdrive/DIRVENAME/`. For example, if you want to use `C:/dkvf` as your working directory, use `/cygdive/c/dkvf` as the address (make sure to include the leading `/` before `cygdrive`!). If the hosting machine is a Linux instance, use normal Linux address, e.g., `/home/USERNAME/myServer`. Make sure that the specified destination already exists. 
+The `<working_directory>` specify the working directory for the server. All server files will be stored in this location. If the hosting machine of the server is a windows machine, start the address with exactly `/cygdrive/DIRVENAME/`. For example, if you want to use `C:/dkvf` as your working directory, use `/cygdive/c/dkvf` as the address (make sure to include the leading `/` before `cygdrive`!). If the hosting machine is a Linux instance, use normal Linux address, e.g., `/home/USERNAME/myServer`. Make sure that the specified destination already exists. Also, be careful not to run more than one server in a destination. 
 
 The `<protocol_properties>` here specify protocol-specific parameters that only apply to this server. We define datacenter and partition ids for each server. 
 
 Similarly, we define our other server using another `<server>` block. We use different port numbers for our second server. We also use different datacenter and partition ids for this server. 
 
-All right! we are done with describing our servers. Now, we define for ClusterManager, that how our servers are connected with each other. We want to connect our servers 0_0 and 1_0, so they can transfer updates to each other. To do that, we use the  `<topology>`. All servers specified in a `<connect>` block will be connected to each other. Thus, we create a `<connect>` bock, and add both 0_0 and 1_0 to it. 
+All right! we are done with describing our servers. Now, we define for ClusterManager, that how our servers are connected with each other. We want to connect our servers 0_0 and 1_0, so they can transfer updates to each other. To do that, we use the  `<topology>`. All servers specified in a `<connect>` block will be connected to each other. Thus, we create a `<connect>` block and add both 0_0 and 1_0 to it. 
 
+## Running a Cluster 
+
+Now, we run our servers using ClusterManager. Got to tools folder on the gitHub repository. Run ClusterManger jar file. 
 ## Monitoring a Cluster
 
 ## Stopping a Cluster 

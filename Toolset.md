@@ -72,7 +72,7 @@ The above XML, describes a cluster of two server nodes. The `<defauls>` block, s
 <username>ubuntu</username>
 <key>YOURKEYNAME.pem</key>
 ```
-In the above example, we are running our server on the local Windows machine with username _mohammad_, and _password _dkvfuser. Note that, when you want to run a server on your local machine, you have to install an ssh server on your local machine. For Windows, you can use [OpenSSH](https://www.mls-software.com/opensshd.html). EC2 ubuntu instances have their SSH server ready and there is no need to install it. 
+In the above example, we are running our server on the local Windows machine with username _mohammad_, and passord _dkvfuser_. Note that, when you want to run a server on your local machine, you have to install an ssh server on your local machine. For Windows, you can use [OpenSSH](https://www.mls-software.com/opensshd.html). EC2 ubuntu instances have their SSH server ready and there is no need to install it. 
 
 ## Monitoring a Cluster
 

@@ -8,7 +8,7 @@ We explained how to write a server using DKVF [here](https://github.com/roohitav
 
 To run a cluster, we have to describe it for the ClusterManager. For example, we describe what are the addresses of machines that we want to run our servers, how servers are connected with each other, what are protocol related parameters, etc. To describe a cluster for ClusterManger, we have to write an XML file according to [ClusterDescriptor.xsd](https://github.com/roohitavaf/DKVF/blob/master/Tools/XSDs/ClusterDescriptor.xsd). 
 
-So, let see an example! The following XML describes a cluster of two nodes running and eventually consistent key-value store that we implemented in this tutorial: 
+So, let's see an example! The following XML describes a cluster of two nodes running and eventually consistent key-value store that we implemented in this tutorial: 
 
 ```XML
 <cluster>
@@ -77,7 +77,8 @@ So, let see an example! The following XML describes a cluster of two nodes runni
 	</topology>
 </cluster>
 ```
- 
+
+The above XML, describes a cluster of two server nodes. The `defauls` blocks, specify default parameters that will apply on all servers, unless we overwrite them for individual servers. 
 
 ## Monitoring a Cluster
 

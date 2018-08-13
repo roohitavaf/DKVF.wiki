@@ -18,7 +18,6 @@ So, let's see an example! The following XML describes a cluster of two nodes run
 		<username>mohammad</username>
 		<password>dkvfuser</password>
 		<protocol_properties>
-			<property key="parent_p_id" value="0" />
 			<property key="num_of_datacenters" value="2" />
 			<property key="num_of_partitions" value="1" />
 		</protocol_properties>
@@ -35,9 +34,6 @@ So, let's see an example! The following XML describes a cluster of two nodes run
 					<property key="dc_id" value="0" />
 					<property key="p_id" value="0" />
 				</protocol_properties>
-				<client_protocol_properties>
-					<property key="dc_id" value="0" />
-				</client_protocol_properties>
 			</config>
 		</server>
 		<server id="1_0" ip="127.0.0.1">
@@ -51,9 +47,6 @@ So, let's see an example! The following XML describes a cluster of two nodes run
 					<property key="dc_id" value="1" />
 					<property key="p_id" value="0" />
 				</protocol_properties>
-				<client_protocol_properties>
-					<property key="dc_id" value="1" />
-				</client_protocol_properties>
 			</config>
 		</server>
 	</servers>
@@ -73,6 +66,8 @@ The above XML, describes a cluster of two server nodes. The `<defauls>` block, s
 <key>YOURKEYNAME.pem</key>
 ```
 In the above example, we are running our server on the local Windows machine with username _mohammad_, and passord _dkvfuser_. Note that, when you want to run a server on your local machine, you have to install an ssh server on your local machine. For Windows, you can use [OpenSSH](https://www.mls-software.com/opensshd.html). EC2 ubuntu instances have their SSH server ready and there is no need to install it. 
+
+The `<protocol_properties>` describes protocol-specific parameters as a set of key-values. For our eventually consistent key-value store designed in this tutorial, we only need the number of datacenters and the number of partitions. 
 
 ## Monitoring a Cluster
 

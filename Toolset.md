@@ -10,7 +10,7 @@ To run a cluster, we have to describe it for the ClusterManager. For example, we
 
 So, let see an example! The following XML describes a cluster of two nodes running and eventually consistent key-value store that we implemented in this tutorial: 
 
-```
+```XML
 <cluster>
 	<name>Eventual-2-1</name>
 	<defaults>

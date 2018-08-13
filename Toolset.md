@@ -1,3 +1,13 @@
 # ClusterManager
 
+CusterManager is a command line application to help you run, monitor, stop clusters are nodes running key-value stores implemented by DKVF. Using ClusterManager, you are also able to run YCSB experiment without involving in YCSB details. All you need is to specify machines that you want to run you servers and clients, and ClusterManager takes care of running YCSB experiments and gathering results for you. 
+
+## Running Cluster 
+
+## Monitoring Cluster
+
+## Stopping Cluster 
+
+## Running YCSB Experiments 
+
 # ClusterManager

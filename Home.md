@@ -31,7 +31,7 @@ Typically, researchers represent their protocol using an _event-driven_ approach
 
 # Get started with DKVF!
 
-Watch a quick course on using DKVF to implement an eventually consistent distributed key-value stores with DKVF on YouTube. 
+Watch a quick course on using DKVF to implement an eventually consistent distributed key-value store with DKVF on YouTube. 
 
 [<img src="https://www.youtube.com/yt/about/media/images/brand-resources/icons/YouTube_icon_full-color.svg" width="100">](https://www.youtube.com/watch?v=MFJQzsJkwfc&index=2&list=PLErtSVEHsnBJvoQQI6iqGn61oNrUVVuST)
 

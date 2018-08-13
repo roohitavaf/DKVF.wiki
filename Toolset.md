@@ -75,7 +75,9 @@ The `<working_directory>` specify the working directory for the server. All serv
 
 The `<protocol_properties>` here specify protocol-specific parameters that only apply to this server. We define datacenter and partition ids for each server. 
 
-Similarly, we define our other server using another `<server>` block. We use different port numbers for our second server. 
+Similarly, we define our other server using another `<server>` block. We use different port numbers for our second server. We also use different datacenter and partition ids for this server. 
+
+All right! we are done with describing our servers. Now, we define for ClusterManager, that how our servers are connected with each other. We want to connect our server 0_0 and 1_0 to each other, so they can transfer updates to each other. To do that, we use the  `<topology>`. 
 
 ## Monitoring a Cluster
 

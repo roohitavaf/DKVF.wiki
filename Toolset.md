@@ -4,7 +4,7 @@ CusterManager is a command line application to help you run, monitor, or stop cl
 
 ## Running a Cluster 
 
-We explained how to write a server using DKVF here. We have to create a class with a `main` function that creates an instance of our server class, and run it. We, then, create a runnable jar file that run our main class. This jar file is our server file. 
+We explained how to write a server using DKVF [here](https://github.com/roohitavaf/DKVF/wiki/Creating-Key-value-Stores-using-DKVF#server-side). We have to create a class with a `main` function that creates an instance of our server class, and run it. We, then, create a runnable jar file that run our main class. This jar file is our server file. 
 
 ## Monitoring a Cluster
 

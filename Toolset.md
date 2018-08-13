@@ -10,7 +10,73 @@ To run a cluster, we have to describe it for the ClusterManager. For example, we
 
 So, let see an example! The following XML describes a cluster of two nodes running and eventually consistent key-value store that we implemented in this tutorial: 
 
+```
+<cluster>
+	<name>Eventual-2-1</name>
+	<defaults>
+		<server_jar_file>jars/eventual_server.jar</server_jar_file>
+		<client_class_name>edu.msu.cse.eventual.client.EventualClient
+		</client_class_name>
+		<username>mohammad</username>
+		<password>dkvfuser</password>
+		<framework_std_log_level>finer</framework_std_log_level>
+		<client_storage>
+			<property key="db_directory" value="GentleRain-2-1_DB" />
+		</client_storage>
+		<protocol_properties>
+			<property key="parent_p_id" value="0" />
+			<property key="num_of_datacenters" value="2" />
+			<property key="num_of_partitions" value="1" />
 
+		</protocol_properties>
+		<client_protocol_properties>
+			<property key="num_of_datacenters" value="2" />
+			<property key="num_of_partitions" value="1" />
+		</client_protocol_properties>
+
+	</defaults>
+	<servers>
+		<server id="0_0" ip="127.0.0.1">
+			<config>
+				<server_port>2000</server_port>
+				<control_port>2001</control_port>
+				<client_port>2002</client_port>
+				<working_directory>/cygdrive/c/dkvf/eventual2-1-ws1
+				</working_directory>
+				<protocol_properties>
+					<property key="dc_id" value="0" />
+					<property key="p_id" value="0" />
+				</protocol_properties>
+				<client_protocol_properties>
+					<property key="dc_id" value="0" />
+				</client_protocol_properties>
+			</config>
+		</server>
+		<server id="1_0" ip="127.0.0.1">
+			<config>
+				<server_port>3000</server_port>
+				<control_port>3001</control_port>
+				<client_port>3002</client_port>
+				<working_directory>/cygdrive/c/dkvf/eventual2-1-ws2
+				</working_directory>
+				<protocol_properties>
+					<property key="dc_id" value="1" />
+					<property key="p_id" value="0" />
+				</protocol_properties>
+				<client_protocol_properties>
+					<property key="dc_id" value="1" />
+				</client_protocol_properties>
+			</config>
+		</server>
+	</servers>
+	<topology>
+		<connect>
+			<id>0_0</id>
+			<id>1_0</id>
+		</connect>
+	</topology>
+</cluster>
+```
  
 
 ## Monitoring a Cluster

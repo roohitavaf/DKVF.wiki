@@ -136,24 +136,26 @@ Let's see an example! The following XML describes a YCSB experiment to run on ou
     <clients>
         <client id="0" ip="127.0.0.1">
             <config>
-<working_directory>/cygdrive/c/dkvf/eventual2-1-ws1
+            <working_directory>/cygdrive/c/dkvf/eventual-ycsb-1
 				</working_directory>
                 <protocol_properties>
                     <property key="dc_id" value="0"/>
                 </protocol_properties>
             </config>
             <connect_to>
-                <server id="0_0" ip="54.159.182.104" port="2002"/>
+                <server id="0_0" ip="127.0.0.1" port="2002"/>
             </connect_to>
         </client>
-        <client id="3" ip="107.23.43.237">
+        <client id="3" ip="127.0.0.1">
             <config>
+               <working_directory>/cygdrive/c/dkvf/eventual-ycsb-2
+				</working_directory>
                 <protocol_properties>
                     <property key="dc_id" value="1"/>
                 </protocol_properties>
             </config>
             <connect_to>
-                <server id="1_0" ip="34.230.38.226" port="2002"/>
+                <server id="1_0" ip="127.0.0.1" port="3002"/>
             </connect_to>
         </client>
     </clients>

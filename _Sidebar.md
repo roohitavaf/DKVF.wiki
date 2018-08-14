@@ -31,7 +31,7 @@
 [ClusterDesigner](https://github.com/roohitavaf/DKVF/wiki/toolset#clusterdesigner)
 
 
-# API
-[Go to API](https://roohitavaf.github.io/DKVF/ )
+# [API](https://roohitavaf.github.io/DKVF/ )
+
 
 # [Publication](https://github.com/roohitavaf/DKVF/wiki/publication)

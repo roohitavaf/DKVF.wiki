@@ -245,3 +245,22 @@ Although ClusterManager is a convenient tool that can significantly reduce time 
 ![](https://github.com/roohitavaf/DKVF/blob/master/docs/figs/ClusterDesigner.png)
 
 After definging our cluster, we can create cluster XML descriptor file simply by `File> Export Cluster`. Simiarly, after adding our clients, we can create experiment XML descriptor file by `File > Export Experiment`. 
+
+When we are running our experiments on commerical cloud platfroms such as Amazon AWS, we might want to terminate our instances to save money. However, it is cumbersome, as we need to update our cluster and experiment description with the updated ip addresses. We can rent fixed ip addresses to avoid that, but ClusterDesigner helps to easiy update the ip addresses of your machine by its ip mapping feature. By `Connections > Set IP table File `, you can specify a text file describing your server and clients machine names to their actual addresses. You can assing each name in a line and separte the name and address with a space. For example, 
+
+``` 
+client0 34.234.91.152
+client1 34.224.65.1
+client2 52.91.15.203
+client3 34.229.121.4
+client4 34.229.126.228
+client5 54.236.22.224
+server00 34.207.163.175
+server01 54.145.182.9
+server02 54.161.66.219
+server10 54.161.149.218
+server11 34.229.7.171
+server12 52.90.132.50
+```
+
+Now, inside ClusterDesinger use names such as client0, etc. for ip fileds. Make sure the `Use IP Mapping` is checked in the main page. When it is checked, ClusterDesinger uses your ip table file to map names to actual ip addresses during exporting cluster and experiments files.  

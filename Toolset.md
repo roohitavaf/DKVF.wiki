@@ -239,3 +239,8 @@ If you don't specify any arugment for `read_agg_results`, it runs by the above a
 You can alternatively see the results of all client for a specific variation. For example, you want to see how your client have performed individually for a variations. To do that, you can use `read_var_results VARITATION_NAME`.  
 
 # ClusterDesigner
+
+Although ClusterManager is a convenient tool that can significantly reduce time and headache of debugging and benchmarking our protocol, writing cluster and experiment descriptor files can be a tedious and error-prone task for larger clusters. To solve this issue, we provide ClusterDesigner tool. ClusterDesigner is a graphical tool that allows us to define our cluster and experiments visually. The tool provides an area where we can add servers and clients. We can connect servers and clients by lines to specify network connections. When we have several components that need to be all connected to each other, we can use **hubs** to avoid connecting them one-by-one. 
+
+
+After definging our cluster, we can create cluster XML descriptor file simply by `File> Export Cluster`. Simiarly, after adding our clients, we can create experiment XML descriptor file by `File > Export Experiment`. 

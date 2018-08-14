@@ -209,6 +209,8 @@ requestdistribution=zipfian
 
 The `<clients>` describes our YCSB client. We specify address of the hosting machines and individual client configurations for each client in this block. 
 
+When we are doing our experiments, usually, we need to run a set of experiments with different values to parameters. Writing properties files, and redoing experiments manually is tedious. ClusterManager allows us to conduct a set of experiments autmatically. For this purpose, we can use `<workload_variations>` block. Inside this block, we can define a set of `<variation>` block to alter YCSB parameters defined by our original properties file. To change a property we can use `<property>` block. For example, in the above experiment discriptor file, we want to study the effect GET:PUT ratio on performance of our system. We have defined a set of variations for different read proportions. 
+
 
 ### Running an Experiment 
 ### Stopping an Experiment

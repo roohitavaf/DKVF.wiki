@@ -213,7 +213,29 @@ When we are doing our experiments, usually, we need to run a set of experiments 
 
 
 ### Running an Experiment 
-### Stopping an Experiment
+
+To run an experiment, we first load the XML file describing the experiment using `load_experiment` command. Next, we upload the necessary files to the client machines using `upload_experiment` command. In the first time that we want to run an YCSB experiment in a working directory, we want to upload all necessary files to the client machine. Thus, we use `all `optitions. However, in future upload, we can only upload config file or client jar file and avoid upload YCSB jar files that could be heavy. To do that we can use `config` or `client `optitions.
+
+After uploading experiment files, we can run our experiments using `start_experiment` commnad. You should give this command the delay between redoing experiments for different variations in milliseconds. 
+ 
 ### Getting the Results!
+
+After starting our experiment using `start_experiment` command, ClusterManager commands all clients to start they operations. It waits for all client to respond with the results. After sucessuflly finishing the experiments, the YCSB results will be downloaded to the generated_files/EXPERIMENT_NAME/exp_results folder. 
+
+ClusterManager also help you aggregate the resutls. To do that, first we need to parse the results using `parse_results` command. After parsing the results, you can aggregate the results using `read_agg_results` command as follows: 
+
+```
+read_agg_results   sum/avg   _property_name_    sum/avg  _property_name_   .... 
+```
+
+For example, suppose we want to sum the throughput of all clients, and take average of latency of all clients, we can call `read_agg_results` as follows: 
+
+```
+read_agg_results sum throughput avg read.averagelatency avg insert.averagelatency 
+```
+
+If you don't specify any arugment for `read_agg_results`, it runs by the above argumants by default. 
+
+You can alternatively see the results of all client for a specific variation. For example, you want to see how your client have performed individually for a variations. To do that, you can use `read_var_results VARITATION_NAME`.  
 
 # ClusterDesigner

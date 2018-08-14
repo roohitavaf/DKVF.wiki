@@ -121,13 +121,12 @@ Let's see an example! The following XML describes a YCSB experiment to run on ou
 <experiment>
     <name>ev-2-1-exp</name>
     <defaults>
-        <os>linux</os>
-        <client_jar_file>jars/eventual_client.jar</client_jar_file>
+        <os>windows</os>
+        <client_jar_file>eventual_client.jar</client_jar_file>
         <client_class_name>edu.msu.cse.eventual.client.EventualClient</client_class_name>
-        <workload>workloads/properties_gp.txt</workload>
-        <username>ubuntu</username>
-        <key>keys/NewDKVFKey.pem</key>
-        <working_directory>/home/ubuntu/ev-1-1-gp</working_directory>
+        <workload>properties.txt</workload>
+        <username>mohammad</username>
+        <password>dkvfuser</password>
         <framework_std_log_level>severe</framework_std_log_level>
         <protocol_properties>
             <property key="num_of_partitions" value="1"/>
@@ -135,8 +134,10 @@ Let's see an example! The following XML describes a YCSB experiment to run on ou
         </protocol_properties>
     </defaults>
     <clients>
-        <client id="0" ip="107.23.252.141">
+        <client id="0" ip="127.0.0.1">
             <config>
+<working_directory>/cygdrive/c/dkvf/eventual2-1-ws1
+				</working_directory>
                 <protocol_properties>
                     <property key="dc_id" value="0"/>
                 </protocol_properties>

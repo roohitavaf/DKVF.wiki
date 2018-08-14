@@ -100,7 +100,7 @@ After running our cluster, we want to make sure all the servers are running and 
 
 ![](https://github.com/roohitavaf/DKVF/blob/master/docs/figs/cluster_status.png)
 
-For each server, the cluster_status shows the RTT 
+For each server, the cluster_status shows the RTT to the server, and its connections to other servers, and number of client connected to the server. In our example, each server is suppose to connect to one server. 1/1 shows that our server are properly connected to each other. 
 
 ## Stopping a Cluster 
 

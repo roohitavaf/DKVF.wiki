@@ -100,6 +100,7 @@ After running our cluster, we want to make sure all the servers are running and 
 
 ![](https://github.com/roohitavaf/DKVF/blob/master/docs/figs/cluster_status.png)
 
+For each server, the cluster_status shows the RTT 
 
 ## Stopping a Cluster 
 

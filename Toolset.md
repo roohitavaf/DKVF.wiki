@@ -225,7 +225,7 @@ After starting our experiment using `start_experiment` command, ClusterManager c
 ClusterManager also help you aggregate the resutls. To do that, first we need to parse the results using `parse_results` command. After parsing the results, you can aggregate the results using `read_agg_results` command as follows: 
 
 ```
-read_agg_results   sum/avg   _property_name_    sum/avg  _property_name_   .... 
+read_agg_results   sum/avg   PROPERTY_NAME sum/avg  PROPERTY_NAME  .... 
 ```
 
 For example, suppose we want to sum the throughput of all clients, and take average of latency of all clients, we can call `read_agg_results` as follows: 

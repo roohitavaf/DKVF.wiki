@@ -110,8 +110,81 @@ For each server, the `cluster_status` shows the RTT to the server, and its conne
 To stop the server, you can use `stop_cluster` command. stop_cluster tries to shut down servers elegantly by sending shut down message. In some cases, for example, during experiments, we want to just kill servers if they cannot be elegantly shut down. In this situations, you can use `kill_java_cluster` to kill all java processes on the servers. Of course, since this command is very aggressive and kills all java applications, you should use it only for experimental machines, or machines where you are OK to kill all java processes on them. 
 
 ## Running YCSB Experiments
+Now, let's see how we can conduct YCSB experiments with ClusterManager. As said before, using ClusterManager, you do not need to deal with YCSB directly. Instead, ClusterManager takes care of running YCSB clients and gathering results for you. 
 
 ### Writing an Experiment Descriptor 
+Like running cluster, we need to describe our experiment for ClusterManager. For example, we describe what are the addresses of machines that we want to run our client, how cleints are connected with to the servers, what are protocol related parameters, etc. Moreover, we have to describe YCSB experiment parameters. To describe a cluster for ClusterManger, we have to write an XML file according to [ExperimentDescriptor.xsd](https://github.com/roohitavaf/DKVF/blob/master/Tools/XSDs/ExperimentDescriptor.xsd).
+
+Let's see an example! The following XML describes a YCSB experiment to run on our cluster that we defined above. 
+
+```XML
+<experiment>
+    <name>ev-2-1-exp</name>
+    <defaults>
+        <os>linux</os>
+        <client_jar_file>jars/eventual_client.jar</client_jar_file>
+        <client_class_name>edu.msu.cse.eventual.client.EventualClient</client_class_name>
+        <workload>workloads/properties_gp.txt</workload>
+        <username>ubuntu</username>
+        <key>keys/NewDKVFKey.pem</key>
+        <working_directory>/home/ubuntu/ev-1-1-gp</working_directory>
+        <framework_std_log_level>severe</framework_std_log_level>
+        <protocol_properties>
+            <property key="num_of_partitions" value="1"/>
+            <property key="num_of_datacenters" value="2"/>
+        </protocol_properties>
+    </defaults>
+    <clients>
+        <client id="0" ip="107.23.252.141">
+            <config>
+                <protocol_properties>
+                    <property key="dc_id" value="0"/>
+                </protocol_properties>
+            </config>
+            <connect_to>
+                <server id="0_0" ip="54.159.182.104" port="2002"/>
+            </connect_to>
+        </client>
+        <client id="3" ip="107.23.43.237">
+            <config>
+                <protocol_properties>
+                    <property key="dc_id" value="1"/>
+                </protocol_properties>
+            </config>
+            <connect_to>
+                <server id="1_0" ip="34.230.38.226" port="2002"/>
+            </connect_to>
+        </client>
+    </clients>
+    <workload_variations>
+        <variation name="0">
+            <property key="readproportion" value="0"/>
+            <property key="insertproportion" value="1"/>
+        </variation>
+        <variation name="100">
+            <property key="readproportion" value="1"/>
+            <property key="insertproportion" value="0"/>
+        </variation>
+        <variation name="25">
+            <property key="readproportion" value="0.25"/>
+            <property key="insertproportion" value="0.75"/>
+        </variation>
+        <variation name="50">
+            <property key="readproportion" value="0.50"/>
+            <property key="insertproportion" value="0.50"/>
+        </variation>
+        <variation name="75">
+            <property key="readproportion" value="0.75"/>
+            <property key="insertproportion" value="0.25"/>
+        </variation>
+    </workload_variations>
+</experiment>
+```
+
+To learn about possible YCSB parameters, read [here](https://github.com/brianfrankcooper/YCSB/wiki/Core-Properties).  
+
+
+
 ### Running an Experiment 
 ### Stopping an Experiment
 ### Getting the Results!

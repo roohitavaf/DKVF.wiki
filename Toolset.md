@@ -98,6 +98,8 @@ Now, you are ready to run your cluster! Just type `start_cluster`. If everything
 
 After running our cluster, we want to make sure all the servers are running and they are connected to each other properly. Using `cluster_status` command, we can see the status of our cluster. 
 
+![](https://github.com/roohitavaf/DKVF/blob/master/docs/figs/cluster_status.png)
+
 
 ## Stopping a Cluster 
 

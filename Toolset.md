@@ -91,10 +91,13 @@ If there is any problem in reading your cluster descriptor file, you can read th
 
 Next, we upload necessary files to the servers using `upload_cluster` command. ClusterManager tries to upload all file using SSH. It uses ip addresses and the authentication information you provided in the descriptor file. 
 
-Now, you are ready to run your cluster! Just type `start_cluster`. If everything is right, at this point all of your servers will start, and all connection will be stablished. 
+Now, you are ready to run your cluster! Just type `start_cluster`. If everything is right, at this point all of your servers will start, and all connection will be established. 
 
 
 ## Monitoring a Cluster
+
+After running our cluster, we want to make sure all the servers are running and they are connected to each other properly. Using `cluster_status` command, we can see the status of our cluster. 
+
 
 ## Stopping a Cluster 
 

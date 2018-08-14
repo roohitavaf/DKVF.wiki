@@ -33,3 +33,6 @@
 
 # API
 [Go to API](https://roohitavaf.github.io/DKVF/ )
+
+# Publication
+[Papers](https://github.com/roohitavaf/DKVF/wiki/publication )

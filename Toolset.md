@@ -100,9 +100,11 @@ After running our cluster, we want to make sure all the servers are running and 
 
 ![](https://github.com/roohitavaf/DKVF/blob/master/docs/figs/cluster_status.png)
 
-For each server, the cluster_status shows the RTT to the server, and its connections to other servers, and number of client connected to the server. In our example, each server is suppose to connect to one server. 1/1 shows that our server are properly connected to each other. 
+For each server, the `cluster_status` shows the RTT to the server, and its connections to other servers, and the number of clients connected to the server. In our example, each server is supposed to connect to one server. 1/1 shows that our servers are properly connected to each other. 
 
 ## Stopping a Cluster 
+
+To stop the server, you can use `stop_cluster` command. stop_cluster tries to shut down servers elegantly by sending shut down message. In some cases, for example, during experiments, we want to just kill servers if they cannot be elegantly shut down. In this situations, you can use `kill_java_cluster` to kill all java processes on the servers. Of course, since this command is very aggressive and kills all java applications, you should use it only for experimental machines, or machines where you are OK to kill all java processes on them. 
 
 ## Running a YCSB Experiment
 ### Experiment Descriptor 

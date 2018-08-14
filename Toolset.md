@@ -111,5 +111,6 @@ To stop the server, you can use `stop_cluster` command. stop_cluster tries to sh
 
 ## Running YCSB Experiments
 
-### Experiment Descriptor 
+### Writing an Experiment Descriptor 
+
 # ClusterDesigner

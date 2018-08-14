@@ -92,7 +92,7 @@ load_cluster YOUR_XML_FILE
 
 If there is any problem in reading your cluster descriptor file, you can read the error using `read_cluster_error` command. 
 
-Next, we upload necessary files to the servers using `upload_cluster` command. ClusterManager tries to upload all file using SSH. It uses ip addresses and the authentication information you provided in the descriptor file. 
+Next, we upload necessary files to the servers using `upload_cluster` command. ClusterManager tries to upload all file using SSH. It uses ip addresses and the authentication information you provided in the descriptor file. Sometimes, we do not want to update the jar file of our server, and we only want to update the config file for our server. In this situation, we can use `config` option for `upload_cluster`. Thus, instead of just upload_cluster, we call `upload_cluster config`. 
 
 Now, you are ready to run your cluster! Just type `start_cluster`. If everything is right, at this point all of your servers will start, and all connection will be established. 
 

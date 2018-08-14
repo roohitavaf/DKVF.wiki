@@ -2,7 +2,10 @@
 
 CusterManager is a command line application to help you run, monitor, or stop clusters of nodes running key-value stores implemented by DKVF. Using ClusterManager, you are also able to run YCSB experiments without directly dealing with YCSB; you only need to specify machines that you want to run your servers and clients on, and ClusterManager takes care of running YCSB experiments and gathering results for you. 
 
-## Writing a Cluster Descriptor
+## Managing Clusters 
+First, let's see how we can use ClusterManager to manage clusters! 
+
+### Writing a Cluster Descriptor
 
 We explained how to write a server using DKVF [here](https://github.com/roohitavaf/DKVF/wiki/Creating-Key-value-Stores-using-DKVF#server-side). As we saw, we have to create a class with a `main` function that creates an instance of our server class, and runs it. We, then, create a runnable jar file that runs our main class. This jar file is our server-side file that we give to the ClusterManager to run it on our nodes. 
 
@@ -79,7 +82,7 @@ Similarly, we define our other server using another `<server>` block. We use dif
 
 All right! we are done with describing our servers. Now, we define for ClusterManager, that how our servers are connected with each other. We want to connect our servers 0_0 and 1_0, so they can transfer updates to each other. To do that, we use the  `<topology>`. All servers specified in a `<connect>` block will be connected to each other. Thus, we create a `<connect>` block and add both 0_0 and 1_0 to it. 
 
-## Running a Cluster 
+### Running a Cluster 
 
 Now, we run our servers using ClusterManager. Get the ClusterManager from [Tools ](https://github.com/roohitavaf/DKVF/tree/master/Tools) folder on the gitHub repository. Run ClusterManger jar file. Now, load the XML file describing your cluster, as we explained above: 
 
@@ -94,7 +97,7 @@ Next, we upload necessary files to the servers using `upload_cluster` command. C
 Now, you are ready to run your cluster! Just type `start_cluster`. If everything is right, at this point all of your servers will start, and all connection will be established. 
 
 
-## Monitoring a Cluster
+### Monitoring a Cluster
 
 After running our cluster, we want to make sure all the servers are running and they are connected to each other properly. Using `cluster_status` command, we can see the status of our cluster. 
 
@@ -102,10 +105,11 @@ After running our cluster, we want to make sure all the servers are running and 
 
 For each server, the `cluster_status` shows the RTT to the server, and its connections to other servers, and the number of clients connected to the server. In our example, each server is supposed to connect to one server. 1/1 shows that our servers are properly connected to each other. 
 
-## Stopping a Cluster 
+### Stopping a Cluster 
 
 To stop the server, you can use `stop_cluster` command. stop_cluster tries to shut down servers elegantly by sending shut down message. In some cases, for example, during experiments, we want to just kill servers if they cannot be elegantly shut down. In this situations, you can use `kill_java_cluster` to kill all java processes on the servers. Of course, since this command is very aggressive and kills all java applications, you should use it only for experimental machines, or machines where you are OK to kill all java processes on them. 
 
-## Running a YCSB Experiment
+## Running YCSB Experiments
+
 ### Experiment Descriptor 
 # ClusterDesigner

@@ -185,7 +185,7 @@ Let's see an example! The following XML describes a YCSB experiment to run on ou
 ```
 Like cluster, the `<defaults>` block define defauls parameters that apply on all client, unless we specify individual parameters for the clients. For experiments, we have to define the OS for client. You can choose `windows` or `linux` (for Mac, choosing linux is the best option, but it is no fully tested on Mac). `<client_jar_file>` specifies the client jar file. This is the jar file that we have two create including our client-side implementation. `<client_class_name>` specifies the class name of our client-side implementation. Note that you have to include the whole class name with its package. 
 
-`<workload>` specifies the YCSB properties file. To learn about possible YCSB parameters, read [here](https://github.com/brianfrankcooper/YCSB/wiki/Core-Properties). For example, consider the following properties file. It describes an experiment with value of 16 bytes, 100 operations to perform, 100 record, etc. You can write your own workload generator, or use DKVF workload generator that has amplifiend insert operations. To use DKVF workload generator, add `workload=edu.msu.cse.dkvf.ycsbWorkload.DKVFWorkload` to your properties file. 
+`<workload>` specifies the YCSB properties file. To learn about possible YCSB parameters, read [here](https://github.com/brianfrankcooper/YCSB/wiki/Core-Properties). For example, consider the following properties file. It describes an experiment with value of 16 bytes, 100 operations to perform, 100 record, 0.5:0.5 GET:PUT ration, etc. You can write your own workload generator, or use DKVF workload generator that has amplifiend insert operations. To use DKVF workload generator, add `workload=edu.msu.cse.dkvf.ycsbWorkload.DKVFWorkload` to your properties file. 
 
 ```
 fieldlength=16
@@ -195,8 +195,8 @@ workload=edu.msu.cse.dkvf.ycsbWorkload.DKVFWorkload
 
 readallfields=false
 
-readproportion=1
-updateproportion=0
+readproportion=0.5
+updateproportion=0.5
 insertproportion=0
 ampinsertproportion=0
 rotxproportion = 0

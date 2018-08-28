@@ -232,7 +232,7 @@ For example, suppose we want to parse results for read and insert operations:
 ``` 
 parse_results  read insert 
 ````
-If you don't specify any arugment for `read_agg_results`, it runs by the above argumants by default. 
+If you don't specify any arugment for `parse_results`, it runs by the above argumants by default. 
 
 After parsing the results, you can aggregate the results using `read_agg_results` command as follows: 
 

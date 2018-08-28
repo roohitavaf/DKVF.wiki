@@ -272,6 +272,6 @@ Update (8/28/2018): For java 9/10, if you get following error,
 
 run ClusterManager and ClusterDesinger as follows:
 
-`java --add-modules java.xml.bind -jar CluseterManager.jar `
+`java --add-modules java.xml.bind -jar ClusterManager.jar `
 
-`java --add-modules java.xml.bind -jar CluseterDesigner.jar `
+`java --add-modules java.xml.bind -jar ClusterManager.jar `

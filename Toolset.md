@@ -264,3 +264,8 @@ server12 52.90.132.50
 ```
 
 Now, inside ClusterDesinger use names such as client0, etc. for ip fileds. Make sure the `Use IP Mapping` is checked in the main page. When it is checked, ClusterDesinger uses your ip table file to map names to actual ip addresses during exporting cluster and experiments files.  
+
+
+Update (8/28/2018): For java 9/10, run ClusterManager and ClusterDesinger as follows: 
+`java --add-modules java.xml.bind -jar CluseterManager.jar `
+`java --add-modules java.xml.bind -jar CluseterDesigner.jar `

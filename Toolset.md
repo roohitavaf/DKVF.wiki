@@ -222,10 +222,22 @@ After uploading experiment files, we can run our experiments using `start_experi
 
 After starting our experiment using `start_experiment` command, ClusterManager commands all clients to start they operations. It waits for all client to respond with the results. After sucessuflly finishing the experiments, the YCSB results will be downloaded to the generated_files/EXPERIMENT_NAME/exp_results folder. 
 
-ClusterManager also help you aggregate the resutls. To do that, first we need to parse the results using `parse_results` command. After parsing the results, you can aggregate the results using `read_agg_results` command as follows: 
+ClusterManager also help you aggregate the resutls. To do that, first we need to parse the results using `parse_results` command. as follows: 
+```
+parse_results MEASURE_NAME     MEASURE_NAME    MEASURE_NAME ...
+```
+
+For example, suppose we want to parse results for read and insert operations: 
+
+``` 
+parse_results  read insert 
+````
+If you don't specify any arugment for `read_agg_results`, it runs by the above argumants by default. 
+
+After parsing the results, you can aggregate the results using `read_agg_results` command as follows: 
 
 ```
-read_agg_results   sum/avg   MEASURE_NAME sum/avg  MEASURE_NAME  .... 
+read_agg_results   sum/avg   [throughput | MEASURE_NAME.averageLatency] sum/avg  [throughput | MEASURE_NAME.averageLatency]  .... 
 ```
 
 For example, suppose we want to sum the throughput of all clients, and take average of latency of all clients, we can call `read_agg_results` as follows: 

@@ -8,4 +8,4 @@
 # Papers using DKVF
 1. Mohammad Roohitavaf and Sandeep Kulkarni. Toward Adaptive Causal Consistency for Replicated Data Stores. arXiv preprint arXiv:1803.08609 (2018).
 
-2. Kakwani, Diptanshu, and Rupesh Nasre. "Orion: time estimated causally consistent key-value store." Proceedings of the 7th Workshop on Principles and Practice of Consistency for Distributed Data. 2020.
+2. Diptanshu Kakwani and Rupesh Nasre. "Orion: time estimated causally consistent key-value store." Proceedings of the 7th Workshop on Principles and Practice of Consistency for Distributed Data. 2020.

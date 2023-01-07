@@ -14,9 +14,6 @@ Typically, to achieve better performance, we let replicas update their data inde
 
 The inconsistency between replica creates anomalies in our data that make programming for application developer complicated. Figure 2 shows an example of data anomaly that can happen in a social network that relies on a replicated data store. Providing a certain level of consistency can greatly help application developer to create an application on top of our data store. 
 
-<img src="https://github.com/roohitavaf/DKVF/blob/master/docs/figs/inconsistency.png" width="800">
-
-**Figure 2** An example of data inconsistency in a social network
 # Why DKVF?
 DKVf is mainly designed to help researchers working on distributed data stores to investigate the effect of a given consistency protocol on the performance of the system. It also comes with a toolset that makes performing experiments more convenient. 
 

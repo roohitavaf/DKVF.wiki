@@ -10,9 +10,7 @@ Key-value stores provide a simple abstraction to store and retrieve our data. Ea
 
 # Why consistency matters? 
 
-Typically, to achieve better performance, we let replicas update their data independently. They later can communicate with each other to inform each other about updates that have occurred in them. However, using this approach, it is possible that the data of replicas become inconsistent with each other (e.g., one replica has a data that the other does not have it). 
-
-The inconsistency between replica creates anomalies in our data that make programming for application developer complicated. Figure 2 shows an example of data anomaly that can happen in a social network that relies on a replicated data store. Providing a certain level of consistency can greatly help application developer to create an application on top of our data store. 
+Typically, to achieve better performance, we let replicas update their data independently. They later can communicate with each other to inform each other about updates that have occurred in them. However, using this approach, it is possible that the data of replicas become inconsistent with each other (e.g., one replica has a data that the other does not have it). The inconsistency between replica creates anomalies in our data that make programming for application developer complicated. 
 
 # Why DKVF?
 DKVf is mainly designed to help researchers working on distributed data stores to investigate the effect of a given consistency protocol on the performance of the system. It also comes with a toolset that makes performing experiments more convenient. 
